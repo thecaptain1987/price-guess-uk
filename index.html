@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Price Guess UK</title>
+  <meta name="description" content="A daily game: guess what 5 real UK homes sold for.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:title" content="Price Guess UK">
+  <meta property="og:description" content="5 real UK house sales a day. How close can you get?">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="top">
+    <h1>🏠 Price Guess <span>UK</span></h1>
+    <div class="top-actions">
+      <button id="helpBtn" class="icon-btn" aria-label="How to play">?</button>
+      <button id="statsBtn" class="icon-btn" aria-label="Your stats">📊</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <p class="subtitle"><span id="puzzleLabel"></span></p>
+
+    <section id="game" hidden>
+      <div class="progress" id="progress" aria-label="Round progress"></div>
+
+      <article class="card">
+        <div id="map" class="map" role="img" aria-label="Map of the property's area"></div>
+        <div class="card-body">
+          <div class="badges" id="badges"></div>
+          <h2 id="street"></h2>
+          <p id="place" class="place"></p>
+          <p id="sold" class="sold"></p>
+        </div>
+      </article>
+
+      <form id="guessForm" class="guess" autocomplete="off">
+        <label for="guessText" class="guess-label">Your guess</label>
+        <div class="guess-row">
+          <span class="pound">£</span>
+          <input id="guessText" inputmode="numeric" aria-describedby="guessHint">
+        </div>
+        <input id="slider" type="range" min="0" max="1000" step="1" aria-label="Guess slider">
+        <div class="ticks" aria-hidden="true"><span style="left:0">£50k</span><span style="left:36.7%">£250k</span><span style="left:68.4%">£1m</span><span style="left:100%">£4m</span></div>
+        <p id="guessHint" class="hint">Drag the slider or type a number.</p>
+        <button type="submit" class="primary" id="guessBtn">Lock in guess</button>
+      </form>
+
+      <section id="reveal" class="reveal" hidden aria-live="polite">
+        <p class="reveal-emoji" id="revealEmoji"></p>
+        <p class="reveal-actual">Sold for <strong id="revealActual"></strong></p>
+        <p class="reveal-detail" id="revealDetail"></p>
+        <p class="reveal-points"><strong id="revealPoints"></strong> points</p>
+        <button class="primary" id="nextBtn">Next house →</button>
+      </section>
+    </section>
+
+    <section id="done" hidden>
+      <div class="score-big"><span id="finalScore"></span><small>/500</small></div>
+      <p class="squares" id="finalSquares"></p>
+      <p class="verdict" id="verdict"></p>
+      <button class="primary" id="shareBtn">Share result</button>
+      <p class="toast" id="toast" role="status"></p>
+      <ol class="recap" id="recap"></ol>
+      <p class="next-in">Next puzzle in <strong id="countdown"></strong></p>
+      <button class="secondary" id="practiceBtn">Play a practice round</button>
+    </section>
+  </main>
+
+  <dialog id="helpDlg">
+    <h2>How to play</h2>
+    <p>Every day there are <strong>5 real homes</strong> that sold in England &amp; Wales in 2026.</p>
+    <p>Guess what each one sold for. The closer you are, the more points (up to 100 each).</p>
+    <p class="legend">🟩 within 10% &nbsp; 🟨 within 25% &nbsp; 🟧 within 50% &nbsp; 🟥 further out</p>
+    <p>Everyone gets the same houses, so share your score and compare.</p>
+    <form method="dialog"><button class="primary">Let's go</button></form>
+  </dialog>
+
+  <dialog id="statsDlg">
+    <h2>Your stats</h2>
+    <div class="stats" id="statsGrid"></div>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <footer class="foot">
+    <p>Contains HM Land Registry data © Crown copyright and database right 2026, licensed under the
+      <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.
+      Contains OS data © Crown copyright and database right 2026; Royal Mail data © Royal Mail copyright and database right 2026; source: Office for National Statistics (via postcodes.io).
+      Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.
+      House numbers are hidden; locations are approximate.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
